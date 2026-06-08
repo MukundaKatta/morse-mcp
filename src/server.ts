@@ -50,6 +50,9 @@ export function encode(text: string): string {
         .filter((s) => s !== '#')
         .join(' '),
     )
+    // Drop words that map to nothing (all characters unknown) so the output
+    // never contains empty " / / " word separators.
+    .filter(Boolean)
     .join(' / ');
 }
 

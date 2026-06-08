@@ -36,3 +36,26 @@ test('round trip uppercase', () => {
 test('empty input round-trips', () => {
   assert.equal(encode(''), '');
 });
+
+test('encode lowercases input', () => {
+  assert.equal(encode('sos'), '... --- ...');
+});
+
+test('encode drops unknown chars without empty word separators', () => {
+  // The middle "word" is entirely unsupported characters; it must not
+  // leave a phantom empty segment (no " / / " in the output).
+  assert.equal(encode('A ## B'), '.- / -...');
+});
+
+test('encode collapses extra whitespace between words', () => {
+  assert.equal(encode('SO   S'), '... --- / ...');
+});
+
+test('decode tolerates surrounding whitespace', () => {
+  assert.equal(decode('  ... --- ...  '), 'SOS');
+});
+
+test('round trip with punctuation', () => {
+  const orig = 'HELLO, WORLD!';
+  assert.equal(decode(encode(orig)), orig);
+});
